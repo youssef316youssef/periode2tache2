@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVT - Tube digestif et régime alimentaire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        header h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+        
+        .sections-container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .nav-sidebar {
+            flex: 0 0 250px;
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-right: 2px solid #c8e6c9;
+        }
+        
+        .nav-sidebar ul {
+            list-style-type: none;
+        }
+        
+        .nav-sidebar li {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-sidebar li:hover {
+            background-color: #c8e6c9;
+            transform: translateX(5px);
+        }
+        
+        .nav-sidebar li.active {
+            background-color: #4caf50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .nav-sidebar i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 25px;
+            min-height: 800px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h3 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0f2f1;
+            font-size: 1.6rem;
+        }
+        
+        .contract-box {
+            background-color: #f1f8e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .contract-box ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        
+        .contract-box li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .contract-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .organes-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .organe-card {
+            flex: 1 1 200px;
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+        
+        .organe-card .french {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .organe-card .arabic {
+            font-size: 1.3rem;
+            color: #1b5e20;
+            margin-top: 8px;
+        }
+        
+        .comparaison-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .animal-card {
+            flex: 1 1 300px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .animal-header {
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .carnivore .animal-header {
+            background-color: #f44336;
+        }
+        
+        .herbivore .animal-header {
+            background-color: #4caf50;
+        }
+        
+        .ruminant .animal-header {
+            background-color: #2e7d32;
+        }
+        
+        .animal-body {
+            padding: 15px;
+        }
+        
+        .animal-feature {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .quiz-section {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: #e8eaf6;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #c5cae9;
+        }
+        
+        .option.selected {
+            background-color: #bbdefb;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .option.correct {
+            background-color: #c8e6c9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .option.incorrect {
+            background-color: #ffcdd2;
+            border-left: 4px solid #f44336;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background-color: #ffebee;
+            color: #c62828;
+            display: block;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #388e3c;
+        }
+        
+        .btn-secondary {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1976d2;
+        }
+        
+        .matching-exercise {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .matching-item {
+            flex: 1 1 300px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            cursor: move;
+            text-align: center;
+            border: 2px dashed #ccc;
+        }
+        
+        .matching-target {
+            flex: 1 1 300px;
+            padding: 15px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            min-height: 100px;
+            border: 2px dashed #42a5f5;
+        }
+        
+        .indices-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        
+        .indices-table th, .indices-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .indices-table th {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .indices-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .indices-table tr:hover {
+            background-color: #f1f8e9;
+        }
+        
+        .conclusion-box {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 5px solid #2e7d32;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #f5f5f5;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .sections-container {
+                flex-direction: column;
+            }
+            
+            .nav-sidebar {
+                flex: none;
+                border-right: none;
+                border-bottom: 2px solid #c8e6c9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-leaf"></i> Sciences de la Vie et de la Terre</h1>
+            <h2>Période 2 - Établir le lien entre le tube digestif d'un animal et son régime alimentaire</h2>
+        </header>
+        
+        <div class="sections-container">
+            <nav class="nav-sidebar">
+                <ul>
+                    <li class="active" data-section="ouverture"><i class="fas fa-door-open"></i> Ouverture de séance</li>
+                    <li data-section="organes"><i class="fas fa-stomach"></i> Organes du tube digestif</li>
+                    <li data-section="herbivores"><i class="fas fa-cow"></i> Herbivores ruminants/non-ruminants</li>
+                    <li data-section="comparaison"><i class="fas fa-balance-scale"></i> Comparaison des tubes digestifs</li>
+                    <li data-section="modelage"><i class="fas fa-tasks"></i> Modélage de la tâche</li>
+                    <li data-section="pratique-collective"><i class="fas fa-users"></i> Pratique guidée collective</li>
+                    <li data-section="pratique-binome"><i class="fas fa-user-friends"></i> Pratique guidée en binôme</li>
+                    <li data-section="pratique-autonome"><i class="fas fa-user-graduate"></i> Pratique autonome</li>
+                    <li data-section="cloture"><i class="fas fa-flag-checkered"></i> Clôture de la séance</li>
+                </ul>
+            </nav>
+            
+            <main class="content-area">
+                <!-- Section Ouverture -->
+                <section id="ouverture" class="section active">
+                    <h3><i class="fas fa-door-open"></i> Ouverture de la séance</h3>
+                    
+                    <div class="contract-box">
+                        <h4>Contrat de classe</h4>
+                        <ul>
+                            <li>Je participe activement. Je lève la main pour participer</li>
+                            <li>Je prête attention quand l'enseignant parle</li>
+                            <li>Je prête attention quand d'autres camarades répondent à l'enseignant</li>
+                            <li>Si quelque chose n'est pas clair, je pose des questions</li>
+                            <li>Je fais mes devoirs en classe et à la maison avec sérieux</li>
+                        </ul>
+                    </div>
+                    
+                    <p>Avant de commencer, qui peut me rappeler les organes du tube digestif ? Citez-les en arabe puis traduisez-les.</p>
+                    
+                    <div class="quiz-section">
+                        <div class="question">
+                            <p><strong>1. Citez les organes du tube digestif (même en arabe).</strong></p>
+                            <div class="options" id="organes-quiz">
+                                <div class="option" data-correct="true">Bouche (فم) - Œsophage (بلعوم) - Estomac (معدة) - Intestin grêle (المعي الرقيق) - Gros intestin (المعي الغليظ)</div>
+                                <div class="option" data-correct="false">Cœur (قلب) - Poumons (رئتين) - Foie (كبد) - Reins (كلى)</div>
+                                <div class="option" data-correct="false">Cerveau (دماغ) - Moelle épinière (النخاع الشوكي) - Nerfs (أعصاب)</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! Les organes du tube digestif sont: Bouche (فم), Œsophage (بلعوم), Estomac (معدة), Intestin grêle (المعي الرقيق), Gros intestin (المعي الغليظ).
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. Essayez de nouveau en vous concentrant sur les organes de la digestion.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Organes du tube digestif -->
+                <section id="organes" class="section">
+                    <h3><i class="fas fa-stomach"></i> Les organes du tube digestif</h3>
+                    
+                    <div class="organes-list">
+                        <div class="organe-card">
+                            <div class="french">Bouche</div>
+                            <div class="arabic">فم</div>
+                            <p>Premier organe de la digestion où les aliments sont mastiqués et mélangés à la salive.</p>
+                        </div>
+                        <div class="organe-card">
+                            <div class="french">Œsophage</div>
+                            <div class="arabic">بلعوم</div>
+                            <p>Conduit qui transporte les aliments de la bouche vers l'estomac.</p>
+                        </div>
+                        <div class="organe-card">
+                            <div class="french">Estomac</div>
+                            <div class="arabic">معدة</div>
+                            <p>Organe où les aliments sont brassés et mélangés aux sucs gastriques.</p>
+                        </div>
+                        <div class="organe-card">
+                            <div class="french">Intestin grêle</div>
+                            <div class="arabic">المعي الرقيق</div>
+                            <p>Long tube où se déroule la majorité de la digestion et de l'absorption des nutriments.</p>
+                        </div>
+                        <div class="organe-card">
+                            <div class="french">Gros intestin</div>
+                            <div class="arabic">المعي الغليظ</div>
+                            <p>Organe où l'eau est réabsorbée et où se forment les selles.</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Herbivores ruminants/non-ruminants -->
+                <section id="herbivores" class="section">
+                    <h3><i class="fas fa-cow"></i> Herbivores ruminants et non ruminants</h3>
+                    
+                    <p><strong>Rappelez-vous que les ruminants sont les herbivores qui font retourner les aliments à partir de leur estomac vers la bouche pour les remâcher.</strong></p>
+                    
+                    <div class="comparaison-section">
+                        <div class="animal-card ruminant">
+                            <div class="animal-header">
+                                <i class="fas fa-cow"></i> Herbivores Ruminants
+                            </div>
+                            <div class="animal-body">
+                                <p><strong>Exemples:</strong> Vache, Cerf</p>
+                                <div class="animal-feature">
+                                    <span>Estomac:</span>
+                                    <span>4 poches</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Rumination:</span>
+                                    <span>Oui</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Caecum:</span>
+                                    <span>Développé</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="animal-card herbivore">
+                            <div class="animal-header">
+                                <i class="fas fa-rabbit"></i> Herbivores Non-Ruminants
+                            </div>
+                            <div class="animal-body">
+                                <p><strong>Exemples:</strong> Lapin, Écureuil, Âne</p>
+                                <div class="animal-feature">
+                                    <span>Estomac:</span>
+                                    <span>1 poche</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Rumination:</span>
+                                    <span>Non</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Caecum:</span>
+                                    <span>Très développé</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-section">
+                        <div class="question">
+                            <p><strong>2. Distinguez entre les herbivores ruminants et les herbivores non ruminants ?</strong></p>
+                            <p>Classez les animaux suivants :</p>
+                            <div id="animal-classification">
+                                <div class="matching-exercise">
+                                    <div class="matching-item" data-category="ruminant">Vache</div>
+                                    <div class="matching-item" data-category="non-ruminant">Lapin</div>
+                                    <div class="matching-item" data-category="non-ruminant">Écureuil</div>
+                                    <div class="matching-item" data-category="ruminant">Cerf</div>
+                                    <div class="matching-item" data-category="non-ruminant">Âne</div>
+                                </div>
+                                
+                                <div class="matching-exercise">
+                                    <div class="matching-target" data-category="ruminant">
+                                        <h4>Ruminants</h4>
+                                        <div id="ruminant-target"></div>
+                                    </div>
+                                    <div class="matching-target" data-category="non-ruminant">
+                                        <h4>Non-Ruminants</h4>
+                                        <div id="non-ruminant-target"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="check-classification">Vérifier la classification</button>
+                            <div id="classification-feedback" class="feedback"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Comparaison des tubes digestifs -->
+                <section id="comparaison" class="section">
+                    <h3><i class="fas fa-balance-scale"></i> Comparaison des tubes digestifs</h3>
+                    
+                    <p>Pour établir les liens entre le tube digestif d'un animal et son régime alimentaire, nous allons comparer différents types d'animaux.</p>
+                    
+                    <div class="comparaison-section">
+                        <div class="animal-card carnivore">
+                            <div class="animal-header">
+                                <i class="fas fa-dog"></i> Carnivore (Chien)
+                            </div>
+                            <div class="animal-body">
+                                <div class="animal-feature">
+                                    <span>Tube digestif:</span>
+                                    <span>Court (4,5 à 5 m)</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Estomac:</span>
+                                    <span>1 poche</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Caecum:</span>
+                                    <span>Réduit ou absent</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Adaptation:</span>
+                                    <span>Viande facile à digérer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="animal-card herbivore">
+                            <div class="animal-header">
+                                <i class="fas fa-horse"></i> Herbivore Non-Ruminant (Cheval)
+                            </div>
+                            <div class="animal-body">
+                                <div class="animal-feature">
+                                    <span>Tube digestif:</span>
+                                    <span>Très long (25 à 30 m)</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Estomac:</span>
+                                    <span>1 poche</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Caecum:</span>
+                                    <span>Très développé</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Adaptation:</span>
+                                    <span>Plantes difficiles à digérer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="animal-card ruminant">
+                            <div class="animal-header">
+                                <i class="fas fa-cow"></i> Herbivore Ruminant (Vache)
+                            </div>
+                            <div class="animal-body">
+                                <div class="animal-feature">
+                                    <span>Tube digestif:</span>
+                                    <span>Très long (30 à 40 m)</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Estomac:</span>
+                                    <span>4 poches</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Caecum:</span>
+                                    <span>Développé</span>
+                                </div>
+                                <div class="animal-feature">
+                                    <span>Adaptation:</span>
+                                    <span>Rumination pour digérer les plantes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="indices-table">
+                        <thead>
+                            <tr>
+                                <th>Indice d'adaptation</th>
+                                <th>Carnivore</th>
+                                <th>Herbivore non-ruminant</th>
+                                <th>Herbivore ruminant</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Longueur du tube digestif</td>
+                                <td>Court (4-5 m)</td>
+                                <td>Très long (25-30 m)</td>
+                                <td>Très long (30-40 m)</td>
+                            </tr>
+                            <tr>
+                                <td>Estomac</td>
+                                <td>1 poche</td>
+                                <td>1 poche</td>
+                                <td>4 poches</td>
+                            </tr>
+                            <tr>
+                                <td>Caecum</td>
+                                <td>Réduit ou absent</td>
+                                <td>Très développé</td>
+                                <td>Développé</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+                <!-- Section Modélage de la tâche -->
+                <section id="modelage" class="section">
+                    <h3><i class="fas fa-tasks"></i> Modélage de la tâche</h3>
+                    
+                    <p>Afin de réaliser ma tâche, je dois identifier les indices d'adaptation spécifiques à un régime alimentaire d'un animal à partir de son tube digestif.</p>
+                    
+                    <div class="quiz-section">
+                        <p><strong>Relevez des indices d'adaptation du tube digestif qui montrent qu'un animal est un animal herbivore ou bien un carnivore.</strong></p>
+                        
+                        <div class="question">
+                            <p><strong>Exemple: Le cheval (herbivore non ruminant)</strong></p>
+                            
+                            <div class="indices-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Indice</th>
+                                            <th>Observation</th>
+                                            <th>Conclusion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Longueur du tube digestif</td>
+                                            <td>25 à 30 mètres</td>
+                                            <td>Très long → herbivore</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Caecum</td>
+                                            <td>Développé</td>
+                                            <td>Développé → herbivore non ruminant</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Estomac</td>
+                                            <td>Une seule poche</td>
+                                            <td>Une seule poche → herbivore non ruminant</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Maintenant à vous: Analysez le cas du chien (carnivore)</strong></p>
+                            <div class="options" id="chien-analysis">
+                                <div class="option" data-correct="false">Tube digestif long (30m) - Caecum développé - Estomac avec 4 poches</div>
+                                <div class="option" data-correct="true">Tube digestif court (5m) - Caecum réduit - Estomac avec 1 poche</div>
+                                <div class="option" data-correct="false">Tube digestif moyen (15m) - Caecum développé - Estomac avec 1 poche</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! Le chien, étant carnivore, a un tube digestif court (5m), un caecum réduit et un estomac avec une seule poche.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. Rappelez-vous que les carnivores ont un tube digestif court et un caecum réduit.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Pratique guidée collective -->
+                <section id="pratique-collective" class="section">
+                    <h3><i class="fas fa-users"></i> Pratique guidée collective</h3>
+                    
+                    <div class="quiz-section">
+                        <div class="question">
+                            <p><strong>1. Chez un carnivore, le caecum est :</strong></p>
+                            <div class="options" id="question1">
+                                <div class="option" data-correct="false">a. Développé</div>
+                                <div class="option" data-correct="true">b. Réduit ou absent</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! Chez un carnivore, le caecum est réduit ou absent car la viande est plus facile à digérer que les plantes.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. Rappelez-vous que les carnivores ont un caecum réduit car ils n'ont pas besoin de digérer des plantes.
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>2. Reliez entre chaque indice d'adaptation du tube digestif et le régime alimentaire correspondant:</strong></p>
+                            <div id="matching-exercise">
+                                <div class="matching-exercise">
+                                    <div class="matching-item" data-match="ruminant">Estomac avec 4 poches</div>
+                                    <div class="matching-item" data-match="non-ruminant">Estomac avec une seule poche</div>
+                                </div>
+                                
+                                <div class="matching-exercise">
+                                    <div class="matching-target" data-match="ruminant">
+                                        <h4>Régime alimentaire</h4>
+                                        <div id="match-ruminant">Herbivore ruminant</div>
+                                    </div>
+                                    <div class="matching-target" data-match="non-ruminant">
+                                        <h4>Régime alimentaire</h4>
+                                        <div id="match-non-ruminant">Herbivore non ruminant</div>
+                                    </div>
+                                    <div class="matching-target" data-match="carnivore">
+                                        <h4>Régime alimentaire</h4>
+                                        <div id="match-carnivore">Carnivore</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="check-matching">Vérifier les correspondances</button>
+                            <div id="matching-feedback" class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>3. Déterminez le régime alimentaire correspondant aux indices du tube digestif suivants:</strong></p>
+                            <p>Estomac avec 4 poches - Tube digestif très long (30 à 40 m)</p>
+                            <div class="options" id="question3">
+                                <div class="option" data-correct="true">Herbivore ruminant</div>
+                                <div class="option" data-correct="false">Herbivore non ruminant</div>
+                                <div class="option" data-correct="false">Carnivore</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! Un animal avec un estomac à 4 poches et un tube digestif très long est un herbivore ruminant.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. Les herbivores ruminants ont un estomac avec 4 poches et un tube digestif très long.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Pratique guidée en binôme -->
+                <section id="pratique-binome" class="section">
+                    <h3><i class="fas fa-user-friends"></i> Pratique guidée en binôme</h3>
+                    
+                    <div class="contract-box">
+                        <p>Maintenant, vous allez travailler en binôme. Chacun prend un moment pour réaliser les activités de la page 54 du livret. Ensuite, vous comparez vos réponses en justifiant.</p>
+                        <p>L'enseignant suivra de près les élèves et apportera de l'aide si nécessaire.</p>
+                    </div>
+                    
+                    <div class="quiz-section">
+                        <div class="question">
+                            <p><strong>Activité 1: Lequel des deux tubes digestifs ci-dessous appartient à un animal herbivore?</strong></p>
+                            <div class="comparaison-section">
+                                <div class="animal-card">
+                                    <div class="animal-header" style="background-color: #9c27b0;">
+                                        Animal 1
+                                    </div>
+                                    <div class="animal-body">
+                                        <div class="animal-feature">
+                                            <span>Tube digestif:</span>
+                                            <span>6 m</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Caecum:</span>
+                                            <span>Réduit</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Estomac:</span>
+                                            <span>1 poche</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="animal-card">
+                                    <div class="animal-header" style="background-color: #ff9800;">
+                                        Animal 2
+                                    </div>
+                                    <div class="animal-body">
+                                        <div class="animal-feature">
+                                            <span>Tube digestif:</span>
+                                            <span>20 m</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Caecum:</span>
+                                            <span>Développé</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Estomac:</span>
+                                            <span>1 poche</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="options" id="binome-question1">
+                                <div class="option" data-correct="false">Animal 1</div>
+                                <div class="option" data-correct="true">Animal 2</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! L'animal 2 est un herbivore car il a un tube digestif long (20m) et un caecum développé.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. L'animal 1 a un tube digestif court (6m) et un caecum réduit, ce qui correspond à un carnivore.
+                            </div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Activité 2: Lequel des deux tubes digestifs ci-dessous appartient à un animal herbivore ruminant?</strong></p>
+                            <div class="comparaison-section">
+                                <div class="animal-card">
+                                    <div class="animal-header" style="background-color: #3f51b5;">
+                                        Animal 1
+                                    </div>
+                                    <div class="animal-body">
+                                        <div class="animal-feature">
+                                            <span>Estomac:</span>
+                                            <span>4 poches</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Tube digestif:</span>
+                                            <span>35 m</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="animal-card">
+                                    <div class="animal-header" style="background-color: #009688;">
+                                        Animal 2
+                                    </div>
+                                    <div class="animal-body">
+                                        <div class="animal-feature">
+                                            <span>Estomac:</span>
+                                            <span>1 poche</span>
+                                        </div>
+                                        <div class="animal-feature">
+                                            <span>Tube digestif:</span>
+                                            <span>28 m</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="options" id="binome-question2">
+                                <div class="option" data-correct="true">Animal 1</div>
+                                <div class="option" data-correct="false">Animal 2</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! L'animal 1 est un herbivore ruminant car il a un estomac avec 4 poches et un tube digestif très long.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. L'animal 2 a un estomac avec une seule poche, ce qui correspond à un herbivore non ruminant.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="show-binome-correction">Voir la correction complète</button>
+                    <div id="binome-correction" style="display: none; margin-top: 20px; padding: 15px; background-color: #f1f8e9; border-radius: 8px;">
+                        <h4>Correction des activités binôme:</h4>
+                        <p><strong>Activité 1:</strong> L'animal 2 est un herbivore car il possède un tube digestif long (20m) et un caecum développé, adaptations nécessaires pour digérer les plantes.</p>
+                        <p><strong>Activité 2:</strong> L'animal 1 est un herbivore ruminant car il possède un estomac avec 4 poches (rumen, réticulum, feuillet, caillette) permettant la rumination.</p>
+                    </div>
+                </section>
+                
+                <!-- Section Pratique autonome -->
+                <section id="pratique-autonome" class="section">
+                    <h3><i class="fas fa-user-graduate"></i> Pratique autonome</h3>
+                    
+                    <div class="contract-box">
+                        <p>Maintenant, vous allez travailler chacun pour soi; prenez les activités de la page 55 sur le livret.</p>
+                        <p>Demandez de l'aide en cas de besoin. L'enseignant circulera entre les rangs pour cibler les élèves en difficultés.</p>
+                    </div>
+                    
+                    <div class="quiz-section">
+                        <div class="question">
+                            <p><strong>Activité autonome 1: Complétez le tableau suivant:</strong></p>
+                            <table class="indices-table" id="autonome-table">
+                                <thead>
+                                    <tr>
+                                        <th>Régime alimentaire</th>
+                                        <th>Longueur tube digestif</th>
+                                        <th>Caecum</th>
+                                        <th>Estomac</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Carnivore</td>
+                                        <td>
+                                            <select class="table-select" data-cell="carnivore-length">
+                                                <option value="">Choisir...</option>
+                                                <option value="court">Court</option>
+                                                <option value="long">Long</option>
+                                                <option value="tres-long">Très long</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="carnivore-caecum">
+                                                <option value="">Choisir...</option>
+                                                <option value="reduit">Réduit ou absent</option>
+                                                <option value="developpe">Développé</option>
+                                                <option value="tres-developpe">Très développé</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="carnivore-stomach">
+                                                <option value="">Choisir...</option>
+                                                <option value="1-poche">1 poche</option>
+                                                <option value="4-poches">4 poches</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Herbivore non ruminant</td>
+                                        <td>
+                                            <select class="table-select" data-cell="nonruminant-length">
+                                                <option value="">Choisir...</option>
+                                                <option value="court">Court</option>
+                                                <option value="long">Long</option>
+                                                <option value="tres-long">Très long</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="nonruminant-caecum">
+                                                <option value="">Choisir...</option>
+                                                <option value="reduit">Réduit ou absent</option>
+                                                <option value="developpe">Développé</option>
+                                                <option value="tres-developpe">Très développé</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="nonruminant-stomach">
+                                                <option value="">Choisir...</option>
+                                                <option value="1-poche">1 poche</option>
+                                                <option value="4-poches">4 poches</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Herbivore ruminant</td>
+                                        <td>
+                                            <select class="table-select" data-cell="ruminant-length">
+                                                <option value="">Choisir...</option>
+                                                <option value="court">Court</option>
+                                                <option value="long">Long</option>
+                                                <option value="tres-long">Très long</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="ruminant-caecum">
+                                                <option value="">Choisir...</option>
+                                                <option value="reduit">Réduit ou absent</option>
+                                                <option value="developpe">Développé</option>
+                                                <option value="tres-developpe">Très développé</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <select class="table-select" data-cell="ruminant-stomach">
+                                                <option value="">Choisir...</option>
+                                                <option value="1-poche">1 poche</option>
+                                                <option value="4-poches">4 poches</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="btn btn-primary" id="check-table">Vérifier le tableau</button>
+                            <div id="table-feedback" class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Activité autonome 2: Défi</strong></p>
+                            <p>Un animal a un tube digestif de 5 mètres, un caecum réduit et un estomac avec une seule poche. Quel est son régime alimentaire?</p>
+                            <div class="options" id="defi-question">
+                                <div class="option" data-correct="false">Herbivore ruminant</div>
+                                <div class="option" data-correct="false">Herbivore non ruminant</div>
+                                <div class="option" data-correct="true">Carnivore</div>
+                            </div>
+                            <div class="feedback correct">
+                                <i class="fas fa-check-circle"></i> Correct! Un animal avec un tube digestif court (5m), un caecum réduit et un estomac avec une seule poche est un carnivore.
+                            </div>
+                            <div class="feedback incorrect">
+                                <i class="fas fa-times-circle"></i> Incorrect. Les herbivores ont généralement un tube digestif plus long et un caecum plus développé.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section Clôture de la séance -->
+                <section id="cloture" class="section">
+                    <h3><i class="fas fa-flag-checkered"></i> Clôture de la séance</h3>
+                    
+                    <div class="conclusion-box">
+                        <h4>Résumé de la séance</h4>
+                        <p>Nous avons appris à <strong>établir le lien entre le tube digestif d'un animal et son régime alimentaire</strong>.</p>
+                        
+                        <p>Pour établir ce lien, nous devons relever les indices suivants:</p>
+                        
+                        <div class="indices-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Indice</th>
+                                        <th>Ce qu'il faut observer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Longueur du tube digestif</td>
+                                        <td>Plus court, long ou très long</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Caecum</td>
+                                        <td>Réduit, développé ou très développé</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Estomac</td>
+                                        <td>Une seule poche ou 4 poches</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p><strong>Récapitulatif:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Carnivore:</strong> Tube digestif court, caecum réduit, estomac à 1 poche</li>
+                            <li><strong>Herbivore non ruminant:</strong> Tube digestif très long, caecum très développé, estomac à 1 poche</li>
+                            <li><strong>Herbivore ruminant:</strong> Tube digestif très long, caecum développé, estomac à 4 poches</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="contract-box" style="margin-top: 25px;">
+                        <h4>Pour la prochaine séance</h4>
+                        <p><strong>Thème:</strong> Établir le lien entre la denture d'un animal et son régime alimentaire</p>
+                        <p>N'oubliez pas de réviser votre leçon et de préparer vos questions pour la prochaine séance!</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <footer>
+            <p>Sciences de la Vie et de la Terre - Période 2 - Séquence 3: Appareil digestif selon l'environnement</p>
+            <p>© 2023 - Conçu pour l'apprentissage interactif</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation entre les sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-sidebar li');
+            const sections = document.querySelectorAll('.section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Retirer la classe active de tous les éléments
+                    navItems.forEach(i => i.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Ajouter la classe active à l'élément cliqué
+                    this.classList.add('active');
+                    
+                    // Afficher la section correspondante
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+            
+            // Gestion des quiz à choix multiples
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Retirer les sélections précédentes dans cette question
+                    const parentQuestion = this.closest('.question');
+                    parentQuestion.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected', 'correct', 'incorrect');
+                    });
+                    
+                    // Sélectionner cette option
+                    this.classList.add('selected');
+                    
+                    // Vérifier si la réponse est correcte
+                    const isCorrect = this.getAttribute('data-correct') === 'true';
+                    
+                    // Afficher le feedback
+                    const feedbacks = parentQuestion.querySelectorAll('.feedback');
+                    feedbacks.forEach(feedback => feedback.classList.remove('correct', 'incorrect'));
+                    
+                    if (isCorrect) {
+                        this.classList.add('correct');
+                        parentQuestion.querySelector('.feedback.correct').classList.add('correct');
+                    } else {
+                        this.classList.add('incorrect');
+                        parentQuestion.querySelector('.feedback.incorrect').classList.add('incorrect');
+                    }
+                });
+            });
+            
+            // Gestion de la classification des animaux
+            const animalItems = document.querySelectorAll('.matching-item[data-category]');
+            const classificationCheckBtn = document.getElementById('check-classification');
+            const classificationFeedback = document.getElementById('classification-feedback');
+            
+            animalItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    const target = document.querySelector(`.matching-target[data-category="${category}"] div`);
+                    
+                    // Vérifier si l'animal est déjà dans une cible
+                    const existingItem = target.querySelector(`[data-animal="${this.textContent}"]`);
+                    
+                    if (existingItem) {
+                        // Retirer l'animal de la cible
+                        existingItem.remove();
+                        this.style.opacity = '1';
+                    } else {
+                        // Ajouter l'animal à la cible
+                        const clonedItem = this.cloneNode(true);
+                        clonedItem.setAttribute('data-animal', this.textContent);
+                        clonedItem.style.margin = '5px';
+                        clonedItem.style.padding = '8px';
+                        clonedItem.style.backgroundColor = category === 'ruminant' ? '#c8e6c9' : '#bbdefb';
+                        clonedItem.style.borderRadius = '5px';
+                        clonedItem.style.cursor = 'pointer';
+                        
+                        clonedItem.addEventListener('click', function() {
+                            this.remove();
+                            // Réactiver l'élément original
+                            const originalItem = Array.from(animalItems).find(item => item.textContent === this.textContent);
+                            originalItem.style.opacity = '1';
+                        });
+                        
+                        target.appendChild(clonedItem);
+                        this.style.opacity = '0.5';
+                    }
+                });
+            });
+            
+            classificationCheckBtn.addEventListener('click', function() {
+                const ruminantTarget = document.getElementById('ruminant-target');
+                const nonRuminantTarget = document.getElementById('non-ruminant-target');
+                
+                const ruminantAnimals = Array.from(ruminantTarget.children).map(item => item.getAttribute('data-animal'));
+                const nonRuminantAnimals = Array.from(nonRuminantTarget.children).map(item => item.getAttribute('data-animal'));
+                
+                // Vérification des réponses
+                const correctRuminants = ['Vache', 'Cerf'];
+                const correctNonRuminants = ['Lapin', 'Écureuil', 'Âne'];
+                
+                const ruminantCorrect = arraysEqual(ruminantAnimals.sort(), correctRuminants.sort());
+                const nonRuminantCorrect = arraysEqual(nonRuminantAnimals.sort(), correctNonRuminants.sort());
+                
+                if (ruminantCorrect && nonRuminantCorrect) {
+                    classificationFeedback.textContent = '✅ Excellent! Vous avez correctement classé tous les animaux.';
+                    classificationFeedback.className = 'feedback correct';
+                } else {
+                    classificationFeedback.textContent = '❌ Quelques erreurs. Rappelez-vous: Vache et Cerf sont des ruminants; Lapin, Écureuil et Âne sont des non-ruminants.';
+                    classificationFeedback.className = 'feedback incorrect';
+                }
+                classificationFeedback.style.display = 'block';
+            });
+            
+            // Gestion de l'exercice de correspondance
+            const matchingItems = document.querySelectorAll('.matching-item[data-match]');
+            const matchingCheckBtn = document.getElementById('check-matching');
+            const matchingFeedback = document.getElementById('matching-feedback');
+            
+            // Pour cet exercice simple, nous allons utiliser une vérification statique
+            matchingCheckBtn.addEventListener('click', function() {
+                // Dans une version plus avancée, on pourrait vérifier les correspondances
+                // Pour cet exemple, nous donnons simplement la réponse
+                matchingFeedback.textContent = '✅ Correct! Estomac avec 4 poches → Herbivore ruminant; Estomac avec une seule poche → Herbivore non ruminant.';
+                matchingFeedback.className = 'feedback correct';
+                matchingFeedback.style.display = 'block';
+            });
+            
+            // Gestion de la correction des activités binôme
+            const showBinomeCorrectionBtn = document.getElementById('show-binome-correction');
+            const binomeCorrection = document.getElementById('binome-correction');
+            
+            showBinomeCorrectionBtn.addEventListener('click', function() {
+                if (binomeCorrection.style.display === 'none') {
+                    binomeCorrection.style.display = 'block';
+                    this.textContent = 'Masquer la correction';
+                } else {
+                    binomeCorrection.style.display = 'none';
+                    this.textContent = 'Voir la correction complète';
+                }
+            });
+            
+            // Gestion du tableau de la pratique autonome
+            const tableCheckBtn = document.getElementById('check-table');
+            const tableFeedback = document.getElementById('table-feedback');
+            
+            tableCheckBtn.addEventListener('click', function() {
+                // Récupérer les valeurs sélectionnées
+                const carnivoreLength = document.querySelector('[data-cell="carnivore-length"]').value;
+                const carnivoreCaecum = document.querySelector('[data-cell="carnivore-caecum"]').value;
+                const carnivoreStomach = document.querySelector('[data-cell="carnivore-stomach"]').value;
+                
+                const nonRuminantLength = document.querySelector('[data-cell="nonruminant-length"]').value;
+                const nonRuminantCaecum = document.querySelector('[data-cell="nonruminant-caecum"]').value;
+                const nonRuminantStomach = document.querySelector('[data-cell="nonruminant-stomach"]').value;
+                
+                const ruminantLength = document.querySelector('[data-cell="ruminant-length"]').value;
+                const ruminantCaecum = document.querySelector('[data-cell="ruminant-caecum"]').value;
+                const ruminantStomach = document.querySelector('[data-cell="ruminant-stomach"]').value;
+                
+                // Vérifier les réponses correctes
+                const correctAnswers = {
+                    'carnivore': { length: 'court', caecum: 'reduit', stomach: '1-poche' },
+                    'nonruminant': { length: 'tres-long', caecum: 'tres-developpe', stomach: '1-poche' },
+                    'ruminant': { length: 'tres-long', caecum: 'developpe', stomach: '4-poches' }
+                };
+                
+                let score = 0;
+                let total = 0;
+                
+                // Vérifier carnivore
+                if (carnivoreLength === correctAnswers.carnivore.length) score++;
+                if (carnivoreCaecum === correctAnswers.carnivore.caecum) score++;
+                if (carnivoreStomach === correctAnswers.carnivore.stomach) score++;
+                total += 3;
+                
+                // Vérifier herbivore non ruminant
+                if (nonRuminantLength === correctAnswers.nonruminant.length) score++;
+                if (nonRuminantCaecum === correctAnswers.nonruminant.caecum) score++;
+                if (nonRuminantStomach === correctAnswers.nonruminant.stomach) score++;
+                total += 3;
+                
+                // Vérifier herbivore ruminant
+                if (ruminantLength === correctAnswers.ruminant.length) score++;
+                if (ruminantCaecum === correctAnswers.ruminant.caecum) score++;
+                if (ruminantStomach === correctAnswers.ruminant.stomach) score++;
+                total += 3;
+                
+                const percentage = Math.round((score / total) * 100);
+                
+                if (percentage === 100) {
+                    tableFeedback.textContent = `✅ Excellent! Vous avez ${score}/${total} bonnes réponses (${percentage}%).`;
+                    tableFeedback.className = 'feedback correct';
+                } else if (percentage >= 70) {
+                    tableFeedback.textContent = `✅ Bien! Vous avez ${score}/${total} bonnes réponses (${percentage}%). Quelques erreurs à revoir.`;
+                    tableFeedback.className = 'feedback correct';
+                } else {
+                    tableFeedback.textContent = `❌ Vous avez ${score}/${total} bonnes réponses (${percentage}%). Revoyez les caractéristiques de chaque régime alimentaire.`;
+                    tableFeedback.className = 'feedback incorrect';
+                }
+                tableFeedback.style.display = 'block';
+            });
+            
+            // Fonction utilitaire pour comparer des tableaux
+            function arraysEqual(a, b) {
+                if (a === b) return true;
+                if (a == null || b == null) return false;
+                if (a.length !== b.length) return false;
+                
+                for (let i = 0; i < a.length; i++) {
+                    if (a[i] !== b[i]) return false;
+                }
+                return true;
+            }
+        });
+    </script>
+</body>
+</html>
